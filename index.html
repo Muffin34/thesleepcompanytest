@@ -285,6 +285,93 @@
     font-size:12px; color:var(--grey); letter-spacing:0.5px;
   }
 
+  /* ---------- PRODUCT DIVIDER ---------- */
+  .product-divider{
+    display:flex; align-items:center; justify-content:center; gap:24px;
+    padding:clamp(48px,7vw,80px) clamp(20px,5vw,64px);
+    background:var(--teal);
+    text-align:center; flex-direction:column;
+  }
+  .product-divider .eyebrow{ color:var(--cyan); }
+  .product-divider h2{
+    font-family:var(--display); font-weight:800;
+    font-size:clamp(28px,5vw,52px); color:#fff; line-height:1.1; max-width:700px;
+  }
+  .product-divider h2 span{ color:var(--cyan); }
+  .product-divider p{ font-size:15px; color:rgba(255,255,255,0.65); max-width:500px; line-height:1.6; }
+
+  /* ---------- DESK SCRUB ---------- */
+  .scrub-wrap-2{ position:relative; height:380vh; }
+  .scrub-wrap-2 .sticky-stage{
+    position:sticky; top:0; height:100vh; overflow:hidden;
+    background:#0a2e32;
+  }
+  .scrub-wrap-2 .sticky-stage video{
+    position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
+    pointer-events:none;
+  }
+  .scrub-wrap-2 .stage-overlay{
+    position:absolute; inset:0;
+    background:linear-gradient(to top, rgba(10,46,50,0.85) 0%, rgba(10,46,50,0.1) 55%, transparent 100%);
+    display:flex; flex-direction:column; justify-content:flex-end;
+    padding:clamp(20px,4vw,48px) clamp(24px,5vw,64px) clamp(40px,5vw,64px);
+  }
+  .scrub-wrap-2 .progress-rail{
+    position:absolute; right:28px; top:50%; transform:translateY(-50%);
+    width:3px; height:140px; background:rgba(255,255,255,0.15); border-radius:4px;
+  }
+  .scrub-wrap-2 .progress-rail .fill{
+    width:100%; height:0%; background:var(--cyan); border-radius:4px;
+    transition:height .08s linear;
+  }
+  .scrub-wrap-2 .stage-label{
+    font-size:11px; font-weight:700; letter-spacing:3px; text-transform:uppercase;
+    color:var(--cyan); margin-bottom:18px;
+  }
+  .scrub-wrap-2 .stage-label .small{
+    display:block; font-weight:500; letter-spacing:1px; color:rgba(255,255,255,0.5);
+    margin-top:4px; font-size:11px;
+  }
+  .scrub-wrap-2 .feature-callouts{ position:relative; width:100%; max-width:1100px; height:140px; }
+  .scrub-wrap-2 .callout{
+    position:absolute; top:0; left:0;
+    opacity:0; transform:translateY(12px);
+    transition:opacity .4s ease, transform .4s ease;
+  }
+  .scrub-wrap-2 .callout.active{ opacity:1; transform:translateY(0); }
+  .scrub-wrap-2 .callout .tag{
+    display:flex; align-items:center; gap:8px;
+    font-size:11px; font-weight:700; letter-spacing:2.5px; text-transform:uppercase;
+    color:var(--cyan); margin-bottom:10px;
+  }
+  .scrub-wrap-2 .callout .dot{ width:7px; height:7px; border-radius:50%; background:var(--cyan); }
+  .scrub-wrap-2 .callout h3{
+    font-family:var(--display); font-weight:800;
+    font-size:clamp(22px,3.5vw,36px); color:#fff; line-height:1.15; margin-bottom:6px;
+  }
+  .scrub-wrap-2 .callout p{ font-size:14px; color:rgba(255,255,255,0.7); max-width:420px; line-height:1.55; }
+
+  /* ---------- DESK SPEC STRIP ---------- */
+  .desk-spec-strip{
+    display:grid; grid-template-columns:repeat(4,1fr); gap:0;
+    background:var(--teal-2);
+  }
+  .desk-spec-strip .spec-item{
+    padding:clamp(24px,4vw,40px) 24px; text-align:center;
+    border-right:1px solid rgba(255,255,255,0.1);
+  }
+  .desk-spec-strip .spec-item:last-child{ border-right:none; }
+  .desk-spec-strip .spec-item .icon{ font-size:22px; margin-bottom:10px; color:var(--cyan); }
+  .desk-spec-strip .spec-item h4{
+    font-family:var(--display); font-weight:700; font-size:14px; color:#fff; margin-bottom:6px;
+  }
+  .desk-spec-strip .spec-item p{ font-size:12.5px; color:rgba(255,255,255,0.6); line-height:1.5; }
+  @media(max-width:760px){
+    .desk-spec-strip{ grid-template-columns:repeat(2,1fr); }
+    .desk-spec-strip .spec-item:nth-child(2){ border-right:none; }
+    .desk-spec-strip .spec-item{ border-bottom:1px solid rgba(255,255,255,0.1); }
+  }
+
   /* sticky mini bar */
   .mini-bar{
     position:fixed; bottom:18px; left:50%; transform:translate(-50%,120%);
@@ -405,6 +492,110 @@
       <li><span class="check">✓</span> Motorised 270° swivel rotation, controlled with one button</li>
       <li><span class="check">✓</span> 150° zero-gravity recline for pressure-free relaxation</li>
       <li><span class="check">✓</span> 100-night free trial · 5-year warranty · Free installation</li>
+    </ul>
+    <div class="cta-row">
+      <button class="btn-primary">Add to Cart</button>
+      <button class="btn-secondary">Book a Store Visit</button>
+    </div>
+  </div>
+</section>
+
+<!-- ========== PRODUCT 2: AEROPLUS ADJUSTABLE DESK ========== -->
+
+<div class="product-divider">
+  <div class="eyebrow">Now featuring — Workspace</div>
+  <h2>Your desk should work as hard <span>as you do.</span></h2>
+  <p>Sit. Stand. Switch. The AeroPlus Adjustable Desk brings the same engineering obsession to your workspace.</p>
+</div>
+
+<section class="hero-intro" style="background:radial-gradient(120% 100% at 50% 0%, #e3f0f7 0%, var(--cream) 60%);">
+  <div class="eyebrow">AeroPlus® · Electric Height-Adjustable Desk</div>
+  <h1>Your workday, <span>engineered</span> from the ground up.</h1>
+  <p>Scroll to explore the silent dual-motor system, programmable memory presets, and anti-collision intelligence built into every AeroPlus desk.</p>
+  <div class="scroll-cue"><span>Scroll to explore</span><span class="line"></span></div>
+</section>
+
+<div class="scrub-wrap-2" id="scrubWrap2">
+  <div class="sticky-stage">
+    <video id="scrubVideo2" muted playsinline preload="auto" src="desk.mp4"></video>
+    <div class="progress-rail"><div class="fill" id="progressFill2"></div></div>
+    <div class="stage-overlay">
+      <div class="stage-label">AeroPlus® Inside<span class="small">Height-Adjustable Desk</span></div>
+      <div class="feature-callouts">
+        <div class="callout active" data-stage2="0">
+          <div class="tag"><span class="dot"></span> 01 — Silent Drive</div>
+          <h3>Dual-motor precision lift</h3>
+          <p>Two whisper-quiet motors raise and lower in under 3 seconds — steady, smooth, and silent enough for a live call.</p>
+        </div>
+        <div class="callout" data-stage2="1">
+          <div class="tag"><span class="dot"></span> 02 — Sit-Stand Range</div>
+          <h3>70–120 cm. Every body, every chair.</h3>
+          <p>A 50 cm travel range means it works whether you're 5'2" or 6'4" — paired with any ergonomic chair or stool.</p>
+        </div>
+        <div class="callout" data-stage2="2">
+          <div class="tag"><span class="dot"></span> 03 — Memory Presets</div>
+          <h3>4 heights saved. One tap to switch.</h3>
+          <p>Programme your ideal sit height, stand height, and two more. The desk remembers so you don't have to.</p>
+        </div>
+        <div class="callout" data-stage2="3">
+          <div class="tag"><span class="dot"></span> 04 — Anti-Collision</div>
+          <h3>Stops before anything gets hurt</h3>
+          <p>Built-in obstacle detection halts the motor instantly — protects your monitor, your cables, and your cat.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="desk-spec-strip">
+  <div class="spec-item">
+    <div class="icon">⇅</div>
+    <h4>50 cm Travel Range</h4>
+    <p>70–120 cm height adjustment for every body type and posture.</p>
+  </div>
+  <div class="spec-item">
+    <div class="icon">◎</div>
+    <h4>4 Memory Presets</h4>
+    <p>One-touch programmable heights for sit, stand, and everything between.</p>
+  </div>
+  <div class="spec-item">
+    <div class="icon">⚡</div>
+    <h4>Dual Silent Motors</h4>
+    <p>Raises in &lt;3 s at &lt;45 dB — quieter than a normal conversation.</p>
+  </div>
+  <div class="spec-item">
+    <div class="icon">✓</div>
+    <h4>80 kg Load Rated</h4>
+    <p>Rock-solid platform for dual monitors, a docking station, and more.</p>
+  </div>
+</div>
+
+<section class="product-detail">
+  <div class="pd-media">
+    <video autoplay muted loop playsinline style="width:100%;height:100%;object-fit:cover;">
+      <source src="desk.mp4" type="video/mp4">
+    </video>
+    <div class="swatch-row">
+      <div class="swatch" style="background:#1C1C1E;"></div>
+      <div class="swatch" style="background:#F5F0E8;"></div>
+      <div class="swatch" style="background:#5C4A3A;"></div>
+    </div>
+  </div>
+  <div class="pd-info">
+    <div class="badge">Bestseller · 59% OFF</div>
+    <h2>AeroPlus Adjustable Desk</h2>
+    <p class="desc">A whisper-quiet, dual-motor sit-stand desk with 4 memory presets, anti-collision intelligence, and an 80 kg rated surface — built for the way India works today.</p>
+    <div class="price-row">
+      <span class="now">₹18,999</span>
+      <span class="was">₹45,999</span>
+      <span class="off">59% OFF</span>
+    </div>
+    <div class="emi">or ₹1,583 / month with No-Cost EMI</div>
+    <ul class="feature-list">
+      <li><span class="check">✓</span> Dual silent motors — lifts in &lt;3 s, &lt;45 dB operation</li>
+      <li><span class="check">✓</span> 70–120 cm range with 4 programmable memory presets</li>
+      <li><span class="check">✓</span> Anti-collision sensor stops motor on contact</li>
+      <li><span class="check">✓</span> 100-night trial · 5-year warranty · Free delivery</li>
     </ul>
     <div class="cta-row">
       <button class="btn-primary">Add to Cart</button>
@@ -581,6 +772,36 @@
     });
   }
   window.addEventListener('scroll', animateCounters, {passive:true});
+
+  // ---- desk video scrub ----
+  const scrubVideo2 = document.getElementById('scrubVideo2');
+  const wrap2 = document.getElementById('scrubWrap2');
+  const fill2 = document.getElementById('progressFill2');
+  const callouts2 = wrap2.querySelectorAll('.callout');
+
+  function setActiveCallout2(progress) {
+    const stage = Math.min(3, Math.floor(progress * 4));
+    callouts2.forEach(c => {
+      c.classList.toggle('active', Number(c.dataset.stage2) === stage);
+    });
+  }
+
+  function onScroll2() {
+    const rect = wrap2.getBoundingClientRect();
+    const total = rect.height - window.innerHeight;
+    let progress = -rect.top / total;
+    progress = Math.min(Math.max(progress, 0), 1);
+
+    fill2.style.height = (progress * 100) + '%';
+    setActiveCallout2(progress);
+
+    if (scrubVideo2.readyState >= 1 && scrubVideo2.duration) {
+      scrubVideo2.currentTime = progress * scrubVideo2.duration;
+    }
+  }
+
+  scrubVideo2.addEventListener('loadedmetadata', () => onScroll2());
+  window.addEventListener('scroll', onScroll2, {passive:true});
 </script>
 
 
