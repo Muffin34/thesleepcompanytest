@@ -512,7 +512,8 @@
 
 <div class="scrub-wrap-2" id="scrubWrap2">
   <div class="sticky-stage">
-    <video id="scrubVideo2" src="desk-scrub.mp4" muted playsinline preload="auto" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;"></video>
+    <video id="scrubVideo2" src="desk-scrub.mp4" muted playsinline preload="auto" style="display:none;"></video>
+    <canvas id="scrubCanvas2" style="position:absolute;inset:0;width:100%;height:100%;"></canvas>
     <div class="progress-rail"><div class="fill" id="progressFill2"></div></div>
     <div class="stage-overlay">
       <div class="stage-label">AeroPlus® Inside<span class="small">Height-Adjustable Desk</span></div>
@@ -770,15 +771,41 @@
   }
   window.addEventListener('scroll', animateCounters, {passive:true});
 
-  // ---- desk video scrub ----
+  // ---- desk video-to-canvas scrub ----
   (function() {
     const vid2 = document.getElementById('scrubVideo2');
+    const cvs2 = document.getElementById('scrubCanvas2');
     const wrap2 = document.getElementById('scrubWrap2');
     const fill2 = document.getElementById('progressFill2');
     const callouts2 = wrap2 ? wrap2.querySelectorAll('[data-stage2]') : [];
-    if (!vid2 || !wrap2) return;
+    if (!vid2 || !cvs2 || !wrap2) return;
 
-    vid2.pause();
+    const ctx2 = cvs2.getContext('2d');
+    let targetTime = 0;
+    let rafId = null;
+    let ready = false;
+
+    function resize2() {
+      cvs2.width = window.innerWidth;
+      cvs2.height = window.innerHeight;
+    }
+    resize2();
+    window.addEventListener('resize', resize2, {passive:true});
+
+    function drawVideoFrame() {
+      if (!ready) return;
+      ctx2.drawImage(vid2, 0, 0, cvs2.width, cvs2.height);
+    }
+
+    function seekAndDraw() {
+      rafId = null;
+      if (!ready || !vid2.duration) return;
+      vid2.currentTime = targetTime;
+    }
+
+    vid2.addEventListener('seeked', drawVideoFrame);
+    vid2.addEventListener('canplay', () => { ready = true; seekAndDraw(); });
+    vid2.addEventListener('loadedmetadata', () => { ready = true; seekAndDraw(); });
 
     function setActiveCallout2(progress) {
       const stage = Math.min(3, Math.floor(progress * 4));
@@ -788,14 +815,15 @@
     function onScroll2() {
       const rect = wrap2.getBoundingClientRect();
       const total = rect.height - window.innerHeight;
-      let progress = Math.min(Math.max(-rect.top / total, 0), 1);
+      const progress = Math.min(Math.max(-rect.top / total, 0), 1);
       if (fill2) fill2.style.height = (progress * 100) + '%';
       setActiveCallout2(progress);
-      if (vid2.duration) vid2.currentTime = progress * vid2.duration;
+      if (ready && vid2.duration) {
+        targetTime = progress * vid2.duration;
+        if (!rafId) rafId = requestAnimationFrame(seekAndDraw);
+      }
     }
 
-    vid2.addEventListener('loadedmetadata', onScroll2);
-    vid2.addEventListener('canplay', onScroll2);
     window.addEventListener('scroll', onScroll2, {passive:true});
     onScroll2();
   })();
