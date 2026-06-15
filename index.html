@@ -770,65 +770,81 @@
   window.addEventListener('scroll', animateCounters, {passive:true});
 
   // ---- desk canvas scrub ----
-  const DESK_FRAMES = window.__DESK_FRAMES__ || [];
-  const deskImages = [];
-  let deskLoaded = 0;
-  DESK_FRAMES.forEach((src, i) => {
-    const img = new Image();
-    img.onload = () => { deskLoaded++; if (i === 0) drawDeskFrame(0); };
-    img.src = src;
-    deskImages[i] = img;
-  });
+  (function() {
+    const DESK_FRAMES = window.__DESK_FRAMES__ || [];
+    if (!DESK_FRAMES.length) return;
 
-  const canvas2 = document.getElementById('scrubCanvas2');
-  const ctx2 = canvas2.getContext('2d');
-  const wrap2 = document.getElementById('scrubWrap2');
-  const fill2 = document.getElementById('progressFill2');
-  const callouts2 = wrap2.querySelectorAll('.callout');
+    const canvas2 = document.getElementById('scrubCanvas2');
+    if (!canvas2) return;
+    const ctx2 = canvas2.getContext('2d');
+    const wrap2 = document.getElementById('scrubWrap2');
+    const fill2 = document.getElementById('progressFill2');
+    const callouts2 = wrap2 ? wrap2.querySelectorAll('[data-stage2]') : [];
 
-  function resizeCanvas2() {
-    const stage = canvas2.parentElement;
-    canvas2.width = stage.clientWidth;
-    canvas2.height = stage.clientHeight;
-    drawDeskFrame(currentDeskFrame);
-  }
+    const deskImages = new Array(DESK_FRAMES.length);
+    let deskReady = false;
+    let loadedCount = 0;
 
-  let currentDeskFrame = 0;
-  function drawDeskFrame(index) {
-    const img = deskImages[index];
-    if (!img || !img.complete || !img.naturalWidth) return;
-    currentDeskFrame = index;
-    const cw = canvas2.width, ch = canvas2.height;
-    const iw = img.naturalWidth, ih = img.naturalHeight;
-    const scale = Math.max(cw / iw, ch / ih);
-    const dw = iw * scale, dh = ih * scale;
-    const dx = (cw - dw) / 2, dy = (ch - dh) / 2;
-    ctx2.clearRect(0, 0, cw, ch);
-    ctx2.drawImage(img, dx, dy, dw, dh);
-  }
-
-  function setActiveCallout2(progress) {
-    const stage = Math.min(3, Math.floor(progress * 4));
-    callouts2.forEach(c => {
-      c.classList.toggle('active', Number(c.dataset.stage2) === stage);
+    DESK_FRAMES.forEach((src, i) => {
+      const img = new Image();
+      img.onload = () => {
+        deskImages[i] = img;
+        loadedCount++;
+        if (loadedCount === DESK_FRAMES.length) { deskReady = true; resizeCanvas2(); onScroll2(); }
+        if (i === 0 && canvas2.width > 0) drawDeskFrame(0);
+      };
+      img.src = src;
     });
-  }
 
-  function onScroll2() {
-    const rect = wrap2.getBoundingClientRect();
-    const total = rect.height - window.innerHeight;
-    let progress = -rect.top / total;
-    progress = Math.min(Math.max(progress, 0), 1);
-    fill2.style.height = (progress * 100) + '%';
-    const frameIndex = Math.round(progress * (DESK_FRAMES.length - 1));
-    drawDeskFrame(frameIndex);
-    setActiveCallout2(progress);
-  }
+    function resizeCanvas2() {
+      canvas2.width = window.innerWidth;
+      canvas2.height = window.innerHeight;
+      drawDeskFrame(currentDeskFrame);
+    }
 
-  window.addEventListener('scroll', onScroll2, {passive:true});
-  window.addEventListener('resize', resizeCanvas2, {passive:true});
-  resizeCanvas2();
-  onScroll2();
+    let currentDeskFrame = 0;
+    function drawDeskFrame(index) {
+      const img = deskImages[index];
+      if (!img) return;
+      currentDeskFrame = index;
+      const cw = canvas2.width || window.innerWidth;
+      const ch = canvas2.height || window.innerHeight;
+      if (!cw || !ch) { canvas2.width = window.innerWidth; canvas2.height = window.innerHeight; }
+      const iw = img.naturalWidth, ih = img.naturalHeight;
+      if (!iw || !ih) return;
+      const scale = Math.max(cw / iw, ch / ih);
+      const dw = iw * scale, dh = ih * scale;
+      const dx = (cw - dw) / 2, dy = (ch - dh) / 2;
+      ctx2.clearRect(0, 0, cw, ch);
+      ctx2.drawImage(img, dx, dy, dw, dh);
+    }
+
+    function setActiveCallout2(progress) {
+      const stage = Math.min(3, Math.floor(progress * 4));
+      callouts2.forEach(c => {
+        c.classList.toggle('active', Number(c.dataset.stage2) === stage);
+      });
+    }
+
+    function onScroll2() {
+      if (!wrap2) return;
+      const rect = wrap2.getBoundingClientRect();
+      const total = rect.height - window.innerHeight;
+      let progress = -rect.top / total;
+      progress = Math.min(Math.max(progress, 0), 1);
+      if (fill2) fill2.style.height = (progress * 100) + '%';
+      if (deskReady) {
+        const frameIndex = Math.round(progress * (DESK_FRAMES.length - 1));
+        drawDeskFrame(frameIndex);
+      }
+      setActiveCallout2(progress);
+    }
+
+    window.addEventListener('scroll', onScroll2, {passive:true});
+    window.addEventListener('resize', resizeCanvas2, {passive:true});
+    resizeCanvas2();
+    onScroll2();
+  })();
 </script>
 
 
